@@ -8,10 +8,8 @@ table 'Website Allocation'
 	partition 'Website Allocation' = m
 		mode: import
 		source =
-			```
 			let
 			    Values = Table.FromList(List.Numbers(0, 101), Splitter.SplitByNothing(), {"Website share of online %"}),
 			    Typed = Table.TransformColumnTypes(Values, {{"Website share of online %", Int64.Type}})
 			in
 			    Typed
-			```

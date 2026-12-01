@@ -35,7 +35,6 @@ table Budget
 	partition Budget = m
 		mode: import
 		source =
-			```
 			let
 			    Encoded = Text.Combine({
 			        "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",
@@ -50,4 +49,3 @@ table Budget
 			    Typed = Table.TransformColumnTypes(Headers, {{"Month Start", type date}, {"Market", type text}, {"Channel", type text}, {"Budget Amount", Currency.Type}, {"Sales Response", type number}}, "en-US")
 			in
 			    Typed
-			```

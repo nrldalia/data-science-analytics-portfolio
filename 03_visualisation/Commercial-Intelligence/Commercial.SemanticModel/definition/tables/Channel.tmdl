@@ -14,7 +14,6 @@ table Channel
 	partition Channel = m
 		mode: import
 		source =
-			```
 			let
 			    Encoded = Text.Combine({
 			        "NcnBDYAgDEDRO1MwACwBB48mblCxiQ2lkFLj+poYTy8/P58gghzyp1+0X8NtaEDsB6gJ6gxJqdQIcsTW1UBd0jf8jfskw7AKk6D78A20og2GgvNfDw=="
@@ -25,4 +24,3 @@ table Channel
 			    Typed = Table.TransformColumnTypes(Headers, {{"Channel", type text}, {"Channel Group", type text}}, "en-US")
 			in
 			    Typed
-			```

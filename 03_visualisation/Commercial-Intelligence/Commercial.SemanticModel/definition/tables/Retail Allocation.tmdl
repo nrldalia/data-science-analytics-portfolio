@@ -8,10 +8,8 @@ table 'Retail Allocation'
 	partition 'Retail Allocation' = m
 		mode: import
 		source =
-			```
 			let
 			    Values = Table.FromList(List.Numbers(0, 101), Splitter.SplitByNothing(), {"Retail share %"}),
 			    Typed = Table.TransformColumnTypes(Values, {{"Retail share %", Int64.Type}})
 			in
 			    Typed
-			```

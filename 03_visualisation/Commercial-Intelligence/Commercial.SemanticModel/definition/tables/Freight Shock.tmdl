@@ -8,10 +8,8 @@ table 'Freight Shock'
 	partition 'Freight Shock' = m
 		mode: import
 		source =
-			```
 			let
 			    Values = Table.FromList(List.Numbers(0, 101), Splitter.SplitByNothing(), {"Inbound freight increase %"}),
 			    Typed = Table.TransformColumnTypes(Values, {{"Inbound freight increase %", Int64.Type}})
 			in
 			    Typed
-			```

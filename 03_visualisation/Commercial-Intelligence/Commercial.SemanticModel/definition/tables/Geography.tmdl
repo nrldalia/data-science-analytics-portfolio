@@ -14,7 +14,6 @@ table Geography
 	partition Geography = m
 		mode: import
 		source =
-			```
 			let
 			    Encoded = Text.Combine({
 			        "VY9NDsIgEEb3PUUPwC0aN/YnjXiBr3ECWAQzhZje3qnGUjeQ9wjMowfPlNSFjIuh0uQRTGTVUEgMX7UZHnWXH89c5Jhlu2NFMcTeLWqInCxxqFq6wRYcKcizR2bMBQcyxK7W9JiczFc65u9BLzkzCp+jlbYd2602yYUTllQ3UdbqSkzBGIR8tCPsFnAwGpMUfkQvX1wXB3GMl4T92w5T/s3Y5Rs="
@@ -25,4 +24,3 @@ table Geography
 			    Typed = Table.TransformColumnTypes(Headers, {{"Market", type text}, {"Region", type text}}, "en-US")
 			in
 			    Typed
-			```

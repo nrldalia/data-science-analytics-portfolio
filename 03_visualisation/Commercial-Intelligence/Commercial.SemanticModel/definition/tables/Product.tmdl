@@ -29,7 +29,6 @@ table Product
 	partition Product = m
 		mode: import
 		source =
-			```
 			let
 			    Encoded = Text.Combine({
 			        "hZDLbsJADEX3/Qp/gBd9P5aQEtFSBGqge5MxwSIzEzmO1Px9h9JCK/WxGmt8ru+1i8kS5xpdVxpmZFxF7fHBN1ENZiqVBMyVpdoYjF6b2LI7mZ+e4T1J3cOQVIUVspoptKxYbCWUpIyP1FDANdUtJ/4cx71TMgkV5FQyTKW1I7wMYuxgoLSCkZcEcoum3U56gS9i5CVABgVr54+yIna2gUlUpoPTJS4k7IY9SZPi1R6ntOWu+RG+Sr9rgymZMex0n/D39Nf4nPaGYXQ9zKTG9+Lf4DcfNxpTcJAlW/9FuNikXmocPG5x4FfpkiPqwDHMSddp1VypUgrl3053mEkq21/F+f7Ze70B"
@@ -40,4 +39,3 @@ table Product
 			    Typed = Table.TransformColumnTypes(Headers, {{"SKU", type text}, {"Product", type text}, {"Category", type text}, {"Import Origin", type text}, {"Freight Exposed", type logical}}, "en-US")
 			in
 			    Typed
-			```

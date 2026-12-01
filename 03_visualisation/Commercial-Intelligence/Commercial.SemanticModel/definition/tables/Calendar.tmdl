@@ -31,7 +31,6 @@ table Calendar
 	partition Calendar = m
 		mode: import
 		source =
-			```
 			let
 			    StartDate = #date(2024, 1, 1),
 			    EndDate = #date(2026, 12, 31),
@@ -43,4 +42,3 @@ table Calendar
 			    MonthLabel = Table.AddColumn(MonthStart, "Year Month", each Date.ToText([Date], [Format="MMM yyyy", Culture="en-MY"]), type text)
 			in
 			    MonthLabel
-			```
