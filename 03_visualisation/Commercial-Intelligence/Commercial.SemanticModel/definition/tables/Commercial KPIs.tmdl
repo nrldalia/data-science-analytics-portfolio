@@ -336,5 +336,9 @@ table 'Commercial KPIs'
 		mode: import
 		source =
 			```
-			#table(type table [MeasureAnchor = Int64.Type], {{1}})
+			let
+			    Source = #table({"MeasureAnchor"}, {{1}}),
+			    Typed = Table.TransformColumnTypes(Source, {{"MeasureAnchor", Int64.Type}})
+			in
+			    Typed
 			```

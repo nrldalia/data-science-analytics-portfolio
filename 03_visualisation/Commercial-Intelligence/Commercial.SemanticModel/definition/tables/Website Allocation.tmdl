@@ -10,7 +10,7 @@ table 'Website Allocation'
 		source =
 			```
 			let
-			    Values = Table.FromList({0..100}, Splitter.SplitByNothing(), {"Website share of online %"}),
+			    Values = Table.FromList(List.Numbers(0, 101), Splitter.SplitByNothing(), {"Website share of online %"}),
 			    Typed = Table.TransformColumnTypes(Values, {{"Website share of online %", Int64.Type}})
 			in
 			    Typed

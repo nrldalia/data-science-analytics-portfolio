@@ -10,7 +10,7 @@ table 'Freight Shock'
 		source =
 			```
 			let
-			    Values = Table.FromList({0..100}, Splitter.SplitByNothing(), {"Inbound freight increase %"}),
+			    Values = Table.FromList(List.Numbers(0, 101), Splitter.SplitByNothing(), {"Inbound freight increase %"}),
 			    Typed = Table.TransformColumnTypes(Values, {{"Inbound freight increase %", Int64.Type}})
 			in
 			    Typed
