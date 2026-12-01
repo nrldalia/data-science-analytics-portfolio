@@ -1,0 +1,46 @@
+table Calendar
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		isKey
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: Month Start
+
+	column 'Year Month'
+		dataType: string
+		sortByColumn: 'Month Start'
+		summarizeBy: none
+		sourceColumn: Year Month
+
+	partition Calendar = m
+		mode: import
+		source =
+			```
+			let
+			    StartDate = #date(2024, 1, 1),
+			    EndDate = #date(2026, 12, 31),
+			    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+			    DateTable = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+			    Typed = Table.TransformColumnTypes(DateTable, {{"Date", type date}}),
+			    Year = Table.AddColumn(Typed, "Year", each Date.Year([Date]), Int64.Type),
+			    MonthStart = Table.AddColumn(Year, "Month Start", each Date.StartOfMonth([Date]), type date),
+			    MonthLabel = Table.AddColumn(MonthStart, "Year Month", each Date.ToText([Date], [Format="MMM yyyy", Culture="en-MY"]), type text)
+			in
+			    MonthLabel
+			```

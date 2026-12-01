@@ -7,9 +7,19 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref cultureInfo en-US
+ref table Budget
+ref table Calendar
+ref table Channel
+ref table 'Commercial KPIs'
+ref table 'Freight Shock'
+ref table Geography
+ref table Product
+ref table 'Retail Allocation'
+ref table Sales
+ref table 'Website Allocation'
 
+ref cultureInfo en-US

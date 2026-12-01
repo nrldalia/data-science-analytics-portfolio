@@ -1,0 +1,17 @@
+table 'Retail Allocation'
+
+	column 'Retail share %'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Retail share %
+
+	partition 'Retail Allocation' = m
+		mode: import
+		source =
+			```
+			let
+			    Values = Table.FromList({0..100}, Splitter.SplitByNothing(), {"Retail share %"}),
+			    Typed = Table.TransformColumnTypes(Values, {{"Retail share %", Int64.Type}})
+			in
+			    Typed
+			```

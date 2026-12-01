@@ -1,0 +1,27 @@
+relationship 4cff5295-a9d2-5a51-ab7f-b0a800c47479
+	fromColumn: Sales.'Sale Date'
+	toColumn: Calendar.Date
+
+relationship f3091edc-e3ca-5118-a7fc-6fc5398975cd
+	fromColumn: Sales.Market
+	toColumn: Geography.Market
+
+relationship e140325d-7667-5a68-a5fe-e3626c9223cc
+	fromColumn: Sales.Channel
+	toColumn: Channel.Channel
+
+relationship 607345d3-0fa3-5507-8362-281c2cd2269c
+	fromColumn: Sales.SKU
+	toColumn: Product.SKU
+
+relationship 1dbc9965-fbc8-5298-891b-4d047b21061a
+	fromColumn: Budget.'Month Start'
+	toColumn: Calendar.Date
+
+relationship 81fc8865-1cb3-58c9-94b2-e3d19f8e63c7
+	fromColumn: Budget.Market
+	toColumn: Geography.Market
+
+relationship 991dc805-9063-5429-95e9-47dbedebd39f
+	fromColumn: Budget.Channel
+	toColumn: Channel.Channel

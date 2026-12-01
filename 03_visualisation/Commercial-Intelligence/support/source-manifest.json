@@ -1,0 +1,22 @@
+{
+  "Geography": {
+    "rows": 16,
+    "source_sha256": "1ce5b94253048d4a09f7f0e5a005b69f2f1f612d601832a00d59888a602875d7"
+  },
+  "Channel": {
+    "rows": 3,
+    "source_sha256": "779e9c087c0e3ca688e645b7c66223337998cd40d6eae0752a8247221dc7fd90"
+  },
+  "Product": {
+    "rows": 9,
+    "source_sha256": "df6a820964e70d0530cb813a280c17544cd4f9c029012718932a210442c4ed9f"
+  },
+  "Sales": {
+    "rows": 34031,
+    "source_sha256": "02ad3551af5eda0e5663cb81007919f81cd6361bc6d53d3ddc60013308ae2051"
+  },
+  "Budget": {
+    "rows": 1728,
+    "source_sha256": "2580509d2dcfc1521f11a8967b9de72499387a8a83afc3d9b31838990a72122e"
+  }
+}

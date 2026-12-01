@@ -1,0 +1,43 @@
+table Product
+
+	column SKU
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: SKU
+
+	column Product
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Product
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	column 'Import Origin'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Import Origin
+
+	column 'Freight Exposed'
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: Freight Exposed
+
+	partition Product = m
+		mode: import
+		source =
+			```
+			let
+			    Encoded = Text.Combine({
+			        "hZDLbsJADEX3/Qp/gBd9P5aQEtFSBGqge5MxwSIzEzmO1Px9h9JCK/WxGmt8ru+1i8kS5xpdVxpmZFxF7fHBN1ENZiqVBMyVpdoYjF6b2LI7mZ+e4T1J3cOQVIUVspoptKxYbCWUpIyP1FDANdUtJ/4cx71TMgkV5FQyTKW1I7wMYuxgoLSCkZcEcoum3U56gS9i5CVABgVr54+yIna2gUlUpoPTJS4k7IY9SZPi1R6ntOWu+RG+Sr9rgymZMex0n/D39Nf4nPaGYXQ9zKTG9+Lf4DcfNxpTcJAlW/9FuNikXmocPG5x4FfpkiPqwDHMSddp1VypUgrl3053mEkq21/F+f7Ze70B"
+			    }),
+			    Snapshot = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+			    Rows = Csv.Document(Snapshot, [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Headers, {{"SKU", type text}, {"Product", type text}, {"Category", type text}, {"Import Origin", type text}, {"Freight Exposed", type logical}}, "en-US")
+			in
+			    Typed
+			```

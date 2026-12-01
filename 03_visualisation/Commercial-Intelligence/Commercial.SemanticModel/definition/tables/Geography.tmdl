@@ -1,0 +1,28 @@
+table Geography
+
+	column Market
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Market
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Geography = m
+		mode: import
+		source =
+			```
+			let
+			    Encoded = Text.Combine({
+			        "VY9NDsIgEEb3PUUPwC0aN/YnjXiBr3ECWAQzhZje3qnGUjeQ9wjMowfPlNSFjIuh0uQRTGTVUEgMX7UZHnWXH89c5Jhlu2NFMcTeLWqInCxxqFq6wRYcKcizR2bMBQcyxK7W9JiczFc65u9BLzkzCp+jlbYd2602yYUTllQ3UdbqSkzBGIR8tCPsFnAwGpMUfkQvX1wXB3GMl4T92w5T/s3Y5Rs="
+			    }),
+			    Snapshot = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+			    Rows = Csv.Document(Snapshot, [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Headers, {{"Market", type text}, {"Region", type text}}, "en-US")
+			in
+			    Typed
+			```

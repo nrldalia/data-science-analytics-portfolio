@@ -1,0 +1,28 @@
+table Channel
+
+	column Channel
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column 'Channel Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Channel Group
+
+	partition Channel = m
+		mode: import
+		source =
+			```
+			let
+			    Encoded = Text.Combine({
+			        "NcnBDYAgDEDRO1MwACwBB48mblCxiQ2lkFLj+poYTy8/P58gghzyp1+0X8NtaEDsB6gJ6gxJqdQIcsTW1UBd0jf8jfskw7AKk6D78A20og2GgvNfDw=="
+			    }),
+			    Snapshot = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.Deflate),
+			    Rows = Csv.Document(Snapshot, [Delimiter = ",", Columns = 2, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+			    Headers = Table.PromoteHeaders(Rows, [PromoteAllScalars = true]),
+			    Typed = Table.TransformColumnTypes(Headers, {{"Channel", type text}, {"Channel Group", type text}}, "en-US")
+			in
+			    Typed
+			```

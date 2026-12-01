@@ -1,0 +1,340 @@
+table 'Commercial KPIs'
+
+	column MeasureAnchor
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: MeasureAnchor
+
+	measure 'Gross Sales' = SUM('Sales'[Gross Sales])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure Discounts = SUM('Sales'[Discounts])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Return Value' = SUM('Sales'[Return Value])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Product Cost' = SUM('Sales'[Product Cost])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Inbound Freight' = SUM('Sales'[Inbound Freight])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Exposed Inbound Freight' = SUM('Sales'[Exposed Inbound Freight])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Domestic Logistics' = SUM('Sales'[Domestic Logistics])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Channel Fees' = SUM('Sales'[Channel Fees])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Net Sales' = [Gross Sales] - [Discounts] - [Return Value]
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure Orders = DISTINCTCOUNT('Sales'[Order ID])
+		formatString: #,0
+		displayFolder: Historical
+
+	measure 'Units Sold' = SUM('Sales'[Units])
+		formatString: #,0
+		displayFolder: Historical
+
+	measure 'Return Rate' = DIVIDE(SUM('Sales'[Returned Units]), [Units Sold])
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Historical
+
+	measure 'Commercial Budget' = SUM('Budget'[Budget Amount])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Contribution Before Budget' = [Net Sales] - [Product Cost] - [Inbound Freight] - [Domestic Logistics] - [Channel Fees]
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Contribution Profit' = [Contribution Before Budget] - [Commercial Budget]
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Contribution Margin' = DIVIDE([Contribution Profit], [Net Sales])
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Historical
+
+	measure 'Prior Year Net Sales' =
+		```
+		VAR PreviousMonths =
+		    SELECTCOLUMNS(VALUES('Calendar'[Month Start]), "PreviousMonth", EDATE('Calendar'[Month Start], -12))
+		RETURN CALCULATE([Net Sales], REMOVEFILTERS('Calendar'), TREATAS(PreviousMonths, 'Calendar'[Month Start]))
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Net Sales YoY %' = IF(HASONEVALUE('Calendar'[Year]), DIVIDE([Net Sales] - [Prior Year Net Sales], [Prior Year Net Sales]))
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Historical
+
+	measure 'Prior Year Contribution Profit' =
+		```
+		VAR PreviousMonths =
+		    SELECTCOLUMNS(VALUES('Calendar'[Month Start]), "PreviousMonth", EDATE('Calendar'[Month Start], -12))
+		RETURN CALCULATE([Contribution Profit], REMOVEFILTERS('Calendar'), TREATAS(PreviousMonths, 'Calendar'[Month Start]))
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Historical
+
+	measure 'Contribution Profit YoY %' = IF(HASONEVALUE('Calendar'[Year]), DIVIDE([Contribution Profit] - [Prior Year Contribution Profit], ABS([Prior Year Contribution Profit])))
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Historical
+
+	measure 'Baseline Budget' = CALCULATE([Commercial Budget], REMOVEFILTERS('Calendar'), 'Calendar'[Year] = 2025)
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Baseline Profit' = CALCULATE([Contribution Profit], REMOVEFILTERS('Calendar'), 'Calendar'[Year] = 2025)
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Baseline Net Sales' = CALCULATE([Net Sales], REMOVEFILTERS('Calendar'), 'Calendar'[Year] = 2025)
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Baseline Exposed Freight' = CALCULATE([Exposed Inbound Freight], REMOVEFILTERS('Calendar'), 'Calendar'[Year] = 2025)
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Baseline Before Budget' = CALCULATE([Contribution Before Budget], REMOVEFILTERS('Calendar'), 'Calendar'[Year] = 2025)
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Baseline Sales Response' =
+		```
+		IF(
+		    HASONEVALUE('Channel'[Channel]) && HASONEVALUE('Geography'[Region]),
+		    CALCULATE(MAX('Budget'[Sales Response]), REMOVEFILTERS('Calendar'), 'Calendar'[Year] = 2025)
+		)
+		```
+		formatString: 0.00
+		displayFolder: Simulator
+
+	measure 'Region Budget' = CALCULATE([Baseline Budget], REMOVEFILTERS('Geography'[Market]), REMOVEFILTERS('Channel'))
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		isHidden
+		displayFolder: Simulator
+
+	measure 'Region Retail Budget' =
+		```
+		CALCULATE(
+		    CALCULATE([Baseline Budget], 'Channel'[Channel] = "Retail partners"),
+		    REMOVEFILTERS('Geography'[Market]),
+		    REMOVEFILTERS('Channel')
+		)
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		isHidden
+		displayFolder: Simulator
+
+	measure 'Region Website Budget' =
+		```
+		CALCULATE(
+		    CALCULATE([Baseline Budget], 'Channel'[Channel] = "Brand website"),
+		    REMOVEFILTERS('Geography'[Market]),
+		    REMOVEFILTERS('Channel')
+		)
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		isHidden
+		displayFolder: Simulator
+
+	measure 'Region Marketplace Budget' =
+		```
+		CALCULATE(
+		    CALCULATE([Baseline Budget], 'Channel'[Channel] = "Online marketplaces"),
+		    REMOVEFILTERS('Geography'[Market]),
+		    REMOVEFILTERS('Channel')
+		)
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		isHidden
+		displayFolder: Simulator
+
+	measure 'Retail Allocation Share' =
+		```
+		COALESCE(
+		    DIVIDE(SELECTEDVALUE('Retail Allocation'[Retail share %]), 100),
+		    DIVIDE([Region Retail Budget], [Region Budget])
+		)
+		```
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Simulator
+
+	measure 'Website Share of Online' =
+		```
+		COALESCE(
+		    DIVIDE(SELECTEDVALUE('Website Allocation'[Website share of online %]), 100),
+		    DIVIDE([Region Website Budget], [Region Website Budget] + [Region Marketplace Budget])
+		)
+		```
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Simulator
+
+	measure 'Website Allocation Share' = (1 - [Retail Allocation Share]) * [Website Share of Online]
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Simulator
+
+	measure 'Marketplace Allocation Share' = (1 - [Retail Allocation Share]) * (1 - [Website Share of Online])
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Simulator
+
+	measure 'Freight Shock Rate' = DIVIDE(SELECTEDVALUE('Freight Shock'[Inbound freight increase %], 0), 100)
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Simulator
+
+	measure 'Has Scenario Region' = HASONEFILTER('Geography'[Region]) && HASONEVALUE('Geography'[Region])
+		isHidden
+		displayFolder: Simulator
+
+	measure 'Cell Projected Budget' =
+		```
+		VAR ThisChannel = SELECTEDVALUE('Channel'[Channel])
+		VAR ChannelBudget =
+		    SWITCH(
+		        ThisChannel,
+		        "Retail partners", [Region Retail Budget],
+		        "Brand website", [Region Website Budget],
+		        "Online marketplaces", [Region Marketplace Budget]
+		    )
+		VAR NewShare =
+		    SWITCH(
+		        ThisChannel,
+		        "Retail partners", [Retail Allocation Share],
+		        "Brand website", [Website Allocation Share],
+		        "Online marketplaces", [Marketplace Allocation Share]
+		    )
+		RETURN [Region Budget] * NewShare * DIVIDE([Baseline Budget], ChannelBudget)
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		isHidden
+		displayFolder: Simulator
+
+	measure 'Projected Budget' =
+		```
+		IF(
+		    [Has Scenario Region],
+		    SUMX(
+		        CROSSJOIN(VALUES('Geography'[Market]), VALUES('Channel'[Channel])),
+		        [Cell Projected Budget]
+		    )
+		)
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Current Channel Budget Share' = IF([Has Scenario Region], DIVIDE([Baseline Budget], [Region Budget]))
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Simulator
+
+	measure 'Projected Channel Budget Share' = IF([Has Scenario Region], DIVIDE([Projected Budget], [Region Budget]))
+		formatString: 0.0%;(0.0%);0.0%
+		displayFolder: Simulator
+
+	measure 'Scenario Baseline Profit' = IF([Has Scenario Region], [Baseline Profit])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Cell Projected Volume Index' =
+		```
+		VAR CurrentBudget = [Baseline Budget]
+		VAR NewBudget = [Cell Projected Budget]
+		VAR CurrentSales = [Baseline Net Sales]
+		VAR SalesChange =
+		    IF(
+		        CurrentBudget > 0,
+		        2 * CurrentBudget * [Baseline Sales Response] *
+		            LN(DIVIDE(NewBudget + CurrentBudget, 2 * CurrentBudget))
+		    )
+		RETURN MAX(0, 1 + DIVIDE(SalesChange, CurrentSales, 0))
+		```
+		formatString: 0.000
+		isHidden
+		displayFolder: Simulator
+
+	measure 'Projected Contribution Profit' =
+		```
+		IF(
+		    [Has Scenario Region],
+		    SUMX(
+		        CROSSJOIN(VALUES('Geography'[Market]), VALUES('Channel'[Channel])),
+		        VAR VolumeIndex = [Cell Projected Volume Index]
+		        VAR FreightIncrease = [Baseline Exposed Freight] * [Freight Shock Rate]
+		        RETURN VolumeIndex * ([Baseline Before Budget] - FreightIncrease) - [Cell Projected Budget]
+		    )
+		)
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Profit Change vs Baseline' = IF([Has Scenario Region], [Projected Contribution Profit] - [Baseline Profit])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Current Mix at Selected Freight' =
+		```
+		IF(
+		    [Has Scenario Region],
+		    [Baseline Profit] - [Baseline Exposed Freight] * [Freight Shock Rate]
+		)
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Profit Change from Reallocation' = IF([Has Scenario Region], [Projected Contribution Profit] - [Current Mix at Selected Freight])
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Projected Freight Increase' =
+		```
+		IF(
+		    [Has Scenario Region],
+		    SUMX(
+		        CROSSJOIN(VALUES('Geography'[Market]), VALUES('Channel'[Channel])),
+		        [Cell Projected Volume Index] * [Baseline Exposed Freight] * [Freight Shock Rate]
+		    )
+		)
+		```
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Budget Variance' = IF([Has Scenario Region], ROUND([Projected Budget] - [Baseline Budget], 2))
+		formatString: "RM " #,0;("RM " #,0);"RM " 0
+		displayFolder: Simulator
+
+	measure 'Scenario Recommendation' =
+		```
+		VAR Gain = [Profit Change from Reallocation]
+		RETURN
+		    SWITCH(
+		        TRUE(),
+		        NOT [Has Scenario Region], "Select one region to compare a budget allocation.",
+		        Gain > 0.5, "Consider this split. It improves estimated profit at the selected freight cost.",
+		        Gain < -0.5, "Keep the current split or test a different allocation. This split lowers estimated profit.",
+		        "Estimated profit is broadly unchanged. Test another split or freight level."
+		    )
+		```
+		displayFolder: Simulator
+
+	partition 'Commercial KPIs' = m
+		mode: import
+		source =
+			```
+			#table(type table [MeasureAnchor = Int64.Type], {{1}})
+			```

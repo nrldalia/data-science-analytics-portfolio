@@ -1,0 +1,17 @@
+table 'Freight Shock'
+
+	column 'Inbound freight increase %'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Inbound freight increase %
+
+	partition 'Freight Shock' = m
+		mode: import
+		source =
+			```
+			let
+			    Values = Table.FromList({0..100}, Splitter.SplitByNothing(), {"Inbound freight increase %"}),
+			    Typed = Table.TransformColumnTypes(Values, {{"Inbound freight increase %", Int64.Type}})
+			in
+			    Typed
+			```
