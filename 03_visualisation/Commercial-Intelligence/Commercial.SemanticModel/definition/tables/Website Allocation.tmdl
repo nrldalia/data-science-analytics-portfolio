@@ -5,6 +5,8 @@ table 'Website Allocation'
 		summarizeBy: none
 		sourceColumn: Website share of online %
 
+		extendedProperty ParameterMetadata = {"version":0}
+
 	partition 'Website Allocation' = m
 		mode: import
 		source =

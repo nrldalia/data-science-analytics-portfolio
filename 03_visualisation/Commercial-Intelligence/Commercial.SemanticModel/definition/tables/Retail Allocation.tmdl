@@ -5,6 +5,8 @@ table 'Retail Allocation'
 		summarizeBy: none
 		sourceColumn: Retail share %
 
+		extendedProperty ParameterMetadata = {"version":0}
+
 	partition 'Retail Allocation' = m
 		mode: import
 		source =

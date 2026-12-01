@@ -5,6 +5,8 @@ table 'Freight Shock'
 		summarizeBy: none
 		sourceColumn: Inbound freight increase %
 
+		extendedProperty ParameterMetadata = {"version":0}
+
 	partition 'Freight Shock' = m
 		mode: import
 		source =

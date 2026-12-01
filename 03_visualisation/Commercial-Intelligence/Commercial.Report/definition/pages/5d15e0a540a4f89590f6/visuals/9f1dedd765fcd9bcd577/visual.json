@@ -109,7 +109,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Retail gets the first share. The website slider splits the remaining budget between the website and marketplaces.",
+                    "value": "Retail gets the first share. The website slider splits the remaining budget between website and marketplaces.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontWeight": "normal",
@@ -135,7 +135,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Clear both budget sliders to restore the region’s 2025 mix. Freight defaults to 0%.",
+                    "value": "Clear the allocation controls to restore the 2025 mix. Freight defaults to 0%.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontWeight": "normal",
@@ -161,7 +161,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "The freight increase applies only to exposed imports. Sales response is assumed and tapers as spend rises.",
+                    "value": "The freight increase applies only to exposed imports. Sales response tapers as spend rises.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontWeight": "normal",
@@ -187,7 +187,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Compare mixes using the reallocation gain, which holds freight constant.",
+                    "value": "Reallocation gain compares both mixes at the same freight rate.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontWeight": "normal",
@@ -213,7 +213,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Demo: Select Northern. Try 55% retail and 89% website at 0% freight, then 50% and 80% at +40% freight.",
+                    "value": "Try Northern: 55% retail and 89% website at 0% freight. At +40%, try 50% and 80%.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold",
