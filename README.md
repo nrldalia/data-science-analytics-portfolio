@@ -2,7 +2,7 @@
 
 Hey there! 👋 Welcome to my personal data science portfolio. I'm **Nurul Dalia**, from Malaysia, a Data Analyst and Digital Operations professional who loves bridging the gap between raw, messy data and practical, automated solutions.
 
-This portfolio brings together my work in data analysis, machine learning, data visualisation, and workflow automation. Through Python notebooks, an interactive data application, and business intelligence reporting, I explore how data can support practical operational decisions. When I'm not writing pipelines or analysing datasets, you'll usually find me reading non-fiction books, exploring scholarly articles, or listening to podcasts.
+This portfolio brings together my work in data analysis, machine learning, data visualisation, and workflow automation. Through Python notebooks and business intelligence reporting, I explore how data can support practical operational decisions. When I'm not writing pipelines or analysing datasets, you'll usually find me reading non-fiction books, exploring scholarly articles, or listening to podcasts.
 
 ---
 
@@ -14,7 +14,6 @@ This portfolio brings together my work in data analysis, machine learning, data 
 | **[🇲🇾 Malaysia Weather Intelligence Pipeline](./01_weather_pipeline/METMalaysia)** | Python, Pandas, REST API, JSON, SMTP | Authenticated forecast ingestion, pagination, validation, geographic mapping and automated CSV, chart and PDF reporting. Analysed 12,390 forecast records across 2,065 locations in the documented snapshot. |
 | **[02_machine_learning](./02_machine_learning)** | Scikit-Learn, Pandas, Seaborn | **🤖 Predictive & Unsupervised ML:** Explores supervised linear regression and unsupervised K-Means clustering, including model evaluation and interpretation. |
 | **[03_visualisation](./03_visualisation)** | Power BI, DAX, Data Modelling, Data Visualisation | **🚚 FlowTrade Logistics:** An interactive, four-page freight-forwarding BI and risk analytics report covering delivery performance, delays, profitability, risk screening and exception monitoring. |
-| **[data-flow-hub](./data-flow-hub)** | Python, Flask, Pandas, SQLite, React, Vite, Tailwind CSS | **🧹 DataFlow Hub:** A local portfolio application for configurable data preparation, quality review, SQL exploration, insights, processing history and downloadable audit evidence. Core implementation documented; final functional verification pending. |
 
 ---
 
@@ -86,7 +85,7 @@ Explore the full project documentation: **[FlowTrade Logistic](./03_visualisatio
 
 ## 🧭 Exploring This Repository
 
-Start with each project's folder and README for its purpose, files, methodology, and setup instructions. The analysis projects use Jupyter notebooks; DataFlow Hub has separate Python and Node.js requirements. The FlowTrade Logistics visualisation was developed in Power BI Desktop.
+Start with each project's folder and README for its purpose, files, methodology, and setup instructions. The analysis projects use Jupyter notebooks. The FlowTrade Logistics visualisation was developed in Power BI Desktop.
 
 The datasets and portfolio examples are intended for learning and demonstration. **FlowTrade Logistics uses synthetic data, not confidential employer or customer records.**
 
