@@ -2,6 +2,8 @@
 
 ### Turning messy operational data into clear, traceable workflows.
 
+**Project status:** Local portfolio implementation — core workflow documented and regression tests included; final end-to-end verification pending. This is a personal learning and demonstration project, not a commercial or production service.
+
 DataFlow Hub is a data processing and quality review application designed to help users prepare operational datasets with greater consistency and visibility.
 
 Built with **Python, Flask, Pandas, SQLite, and React**, it brings file uploads, configurable cleaning rules, quality checks, and processing history into one interface.
