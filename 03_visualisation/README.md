@@ -8,7 +8,7 @@ This folder showcases independent projects that turn structured data into access
 
 | Project | Tools | Focus |
 | :--- | :--- | :--- |
-| **[FlowTrade Logistic](./FlowTrade%20Logistic)** | Power BI Desktop, DAX, Data Modelling | Three-page freight-forwarding dashboard covering shipment performance, recorded delays, revenue, costs, and profitability |
+| **[FlowTrade Logistic](./FlowTrade%20Logistic)** | Power BI Desktop, DAX, Data Modelling | Four-page freight-forwarding dashboard covering shipment performance, recorded delays, revenue, costs, profitability, risk screening and exception monitoring |
 
 ### 💡 Why FlowTrade Logistic?
 
