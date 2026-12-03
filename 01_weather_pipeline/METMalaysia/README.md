@@ -1,4 +1,10 @@
-# 🇲🇾 METMalaysia Weather API & Automated Reporting
+# 🇲🇾 Malaysia Weather Intelligence Pipeline
+
+**Python · METMalaysia API · Data Engineering · Quality Assurance · Reporting Automation**
+
+A standalone portfolio project that transforms published weather forecasts into structured, validated national and state-level reports. It demonstrates API integration and data-quality problem-solving rather than independent weather prediction.
+
+[Open the project notebook](./METMalaysia_Weather.ipynb)
 
 ## 🎯 Project Objectives
 
@@ -30,6 +36,13 @@ The following results were obtained from the project run covering the forecast d
 | Unmapped forecast locations | 85 |
 
 These figures describe a collected forecast snapshot. Future API responses may contain different numbers of locations, forecast dates, or values.
+
+## 💡 Analytical insights and decisions
+
+- All collected forecast locations had the six expected datatypes, supporting structural completeness for the snapshot.
+- Geographic mapping remained incomplete despite complete forecast datatype coverage. The 85 unmapped locations are retained explicitly rather than silently assigned or discarded.
+- National summaries use all collected locations; state comparisons depend on resolved geographic mappings. These are different coverage considerations.
+- For operational use, monitor API freshness, datatype completeness and mapping coverage on every run before distributing reports.
 
 ## 🔄 Pipeline Architecture
 
@@ -206,4 +219,4 @@ API availability, response structure, forecast dates, and rate limits may change
 ---
 
 
-[← Back to Automated Weather Intelligence Pipeline](../README.md)
+[← Back to Weather Analytics Projects](../README.md)
