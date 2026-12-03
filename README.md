@@ -10,10 +10,21 @@ This portfolio brings together my work in data analysis, machine learning, data 
 
 | Project Folder | Core Focus & Tech Stack | Description |
 | :--- | :--- | :--- |
-| **[01_weather_pipeline](./01_weather_pipeline)** | Python, Pandas, Matplotlib, SMTP | **🌤️ Automated Weather Intelligence Pipeline:** Two workflows covering Melbourne historical temperature analytics and METMalaysia API ingestion, validation, PDF reporting, and optional email delivery. |
+| **[🇦🇺 Melbourne Historical Weather Analytics](./01_weather_pipeline/Melbourne)** | Python, Pandas, NumPy, Matplotlib, Seaborn | Historical daily minimum temperature analysis across 3,650 observations (1981–1990), calendar completeness, descriptive statistics and moving averages. |
+| **[🇲🇾 Malaysia Weather Intelligence Pipeline](./01_weather_pipeline/METMalaysia)** | Python, Pandas, REST API, JSON, SMTP | Authenticated forecast ingestion, pagination, validation, geographic mapping and automated CSV, chart and PDF reporting. Analysed 12,390 forecast records across 2,065 locations in the documented snapshot. |
 | **[02_machine_learning](./02_machine_learning)** | Scikit-Learn, Pandas, Seaborn | **🤖 Predictive & Unsupervised ML:** Explores supervised linear regression and unsupervised K-Means clustering, including model evaluation and interpretation. |
 | **[03_visualisation](./03_visualisation)** | Power BI, DAX, Data Modelling, Data Visualisation | **🚚 FlowTrade Logistics:** An interactive, four-page freight-forwarding BI and risk analytics report covering delivery performance, delays, profitability, risk screening and exception monitoring. |
 | **[data-flow-hub](./data-flow-hub)** | Python, Flask, Pandas, SQLite, React, Vite, Tailwind CSS | **🧹 DataFlow Hub:** A local portfolio application for configurable data preparation, quality review, SQL exploration, insights, processing history and downloadable audit evidence. Core implementation documented; final functional verification pending. |
+
+---
+
+## 🌤️ Weather Analytics — Independent Projects
+
+**Melbourne:** Historical observation analysis with two missing calendar dates identified, mean daily minimum temperature of 11.18°C and 7-day/30-day moving averages. [Explore Melbourne](./01_weather_pipeline/Melbourne).
+
+**Malaysia:** API-based forecast reporting with complete expected datatype coverage and 95.88% geographic mapping coverage in the 19 October 2026 snapshot. Unresolved locations are explicitly retained. [Explore Malaysia](./01_weather_pipeline/METMalaysia).
+
+The Melbourne analysis is descriptive; the Malaysia pipeline processes published forecasts rather than independently predicting weather.
 
 ---
 
