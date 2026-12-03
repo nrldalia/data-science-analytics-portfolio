@@ -12,8 +12,8 @@ This portfolio brings together my work in data analysis, machine learning, data 
 | :--- | :--- | :--- |
 | **[01_weather_pipeline](./01_weather_pipeline)** | Python, Pandas, Matplotlib, SMTP | **🌤️ Automated Weather Intelligence Pipeline:** Two workflows covering Melbourne historical temperature analytics and METMalaysia API ingestion, validation, PDF reporting, and optional email delivery. |
 | **[02_machine_learning](./02_machine_learning)** | Scikit-Learn, Pandas, Seaborn | **🤖 Predictive & Unsupervised ML:** Explores supervised linear regression and unsupervised K-Means clustering, including model evaluation and interpretation. |
-| **[03_visualisation](./03_visualisation)** | Power BI, DAX, Data Modelling, Data Visualisation | **🚚 FlowTrade Logistics:** An interactive, three-page freight-forwarding analytics report covering shipment delivery performance, recorded delays, freight revenue, costs, and profit margins. |
-| **[data-flow-hub](./data-flow-hub)** | Python, Flask, Pandas, SQLite, React, Vite, Tailwind CSS | **🧹 DataFlow Hub:** An interactive application for data cleaning, quality checks, processing history, and downloadable audit evidence - Ongoing. |
+| **[03_visualisation](./03_visualisation)** | Power BI, DAX, Data Modelling, Data Visualisation | **🚚 FlowTrade Logistics:** An interactive, four-page freight-forwarding BI and risk analytics report covering delivery performance, delays, profitability, risk screening and exception monitoring. |
+| **[data-flow-hub](./data-flow-hub)** | Python, Flask, Pandas, SQLite, React, Vite, Tailwind CSS | **🧹 DataFlow Hub:** A local portfolio application for configurable data preparation, quality review, SQL exploration, insights, processing history and downloadable audit evidence. Core implementation documented; final functional verification pending. |
 
 ---
 
@@ -21,11 +21,12 @@ This portfolio brings together my work in data analysis, machine learning, data 
 
 **FlowTrade Logistics** is an independent, logistics-inspired Power BI portfolio project built with **synthetic data**. It demonstrates how shipment, carrier, delay, and financial information can be modelled into a report that supports operational and commercial decision-making.
 
-The report contains three connected pages:
+The report contains four pages:
 
 1. **Executive Overview** — Shipment status, on-time delivery rate, delay incidence, revenue, profit, and carrier revenue contribution.
 2. **Operational Performance** — On-time versus late deliveries, recorded delay incidence by mode and carrier, and delay hours per shipment.
 3. **Freight Financial Performance** — Revenue-to-profit waterfall, carrier financial matrix, profit margin comparisons, and revenue-versus-margin analysis.
+4. **Risk Assessment** — Rule-based carrier screening, flagged shipment register, revenue concentration and recommended review actions.
 
 ### 📊 Dataset and headline metrics
 
@@ -40,12 +41,17 @@ The synthetic dataset includes **600 shipments** across **Air, Road, and Sea** t
 | Freight Revenue | $931,991.42 |
 | Freight Profit | $229,600.77 |
 | Freight Profit Margin | 24.64% |
+| Flagged Shipments | 124 |
+| Flagged Shipment Rate | 20.67% |
+| Flagged Revenue | $197,902.03 |
+
+Risk screening uses illustrative thresholds; flagged revenue is associated exposure, not actual loss.
 
 **Definitions matter:** On-time delivery rate is calculated from delivered shipments, while recorded delay incidence measures shipments with a recorded delay event out of all shipments. These are distinct operational indicators.
 
 ### 🧭 Interactive reporting features
 
-- Synchronized **Carrier** and **Transport Mode** slicers
+- Synchronized **Carrier** and **Transport Mode** slicers on the original three pages
 - Page navigation and **Reset Filters** controls
 - Cross-filtering between visuals
 - Transport-mode-to-carrier drill-down
