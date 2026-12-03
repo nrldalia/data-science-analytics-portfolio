@@ -96,6 +96,9 @@ The screenshots below preview the three Power BI report pages using the full, un
 
 ![FlowTrade Logistics — Freight Financial Performance](./03_freight_financial_performance.png)
 
+**04 · Risk Assessment**
+
+![FlowTrade Logistics — Risk Assessment](./04_risk_assessment.png)
 ---
 
 ## 📐 KPI Definitions
